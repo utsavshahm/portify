@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ResumeWeb</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% load static %} {% static 'accounts/dashboard.css' %}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">ResumeWeb</div>
+            <div class="nav-actions">
+                <button class="nav-button" onclick="goToHome()">
+                    <span>🏠</span> Home
+                </button>
+                <button class="nav-button" onclick="logout()">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- User Profile Section -->
+            <section class="profile-section">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar" id="userAvatar"></div>
+                        <div class="avatar-glow"></div>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name" id="userName">Loading...</h2>
+                        <p class="profile-subtitle">Welcome back to ResumeWeb</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Section -->
+            <section class="portfolio-section">
+                <div class="section-header">
+                    <h3 class="section-title">Your Portfolio</h3>
+                    <div class="section-subtitle">Manage your professional presence</div>
+                </div>
+
+                <!-- Portfolio Content -->
+                <div class="portfolio-content" id="portfolioContent">
+                    <!-- This will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+</body>
+<script src="{% load static %} {% static 'accounts/dashboard.js' %}"></script>
+</html>

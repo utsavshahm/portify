@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ portfolio.name }} - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'yellow-custom': '#FDD835',
+                        'gray-light': '#F5F5F5',
+                        'gray-medium': '#E0E0E0'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-light min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gray-800">
+                <i class="fas fa-code text-yellow-custom"></i>
+            </div>
+            <div class="bg-yellow-custom p-2 rounded-full">
+                <i class="fas fa-sun text-white text-lg"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Profile Section -->
+        <section class="text-center mb-12">
+            <div class="relative inline-block mb-4">
+                <div class="w-24 h-24 md:w-32 md:h-32 bg-yellow-custom rounded-full p-1">
+                    <img src="{% if portfolio.profile_image %}{{ portfolio.profile_image }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23E0E0E0'/%3E%3Ccircle cx='50' cy='40' r='15' fill='%23666'/%3E%3Cpath d='M25 70c0-13.8 11.2-25 25-25s25 11.2 25 25z' fill='%23666'/%3E%3C/svg%3E{% endif %}" 
+                         alt="{{ portfolio.name }}" class="w-full h-full rounded-full object-cover bg-gray-300">
+                </div>
+            </div>
+            
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">{{ portfolio.name }}</h1>
+            <p class="text-gray-600 mb-4">{{ portfolio.profession }}</p>
+            
+            <!-- Social Links -->
+            <div class="flex justify-center space-x-4 mb-8">
+                {% if portfolio.github %}
+                <a href="{{ portfolio.github }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.linkedin %}
+                <a href="{{ portfolio.linkedin }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fab fa-linkedin text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.youtube %}
+                <a href="{{ portfolio.other_links.youtube }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fab fa-youtube text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.instagram %}
+                <a href="{{ portfolio.other_links.instagram }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.tiktok %}
+                <a href="{{ portfolio.other_links.tiktok }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fab fa-tiktok text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.codechef %}
+                <a href="{{ portfolio.other_links.codechef }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fas fa-code text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.leetcode %}
+                <a href="{{ portfolio.other_links.leetcode }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fas fa-terminal text-xl"></i>
+                </a>
+                {% endif %}
+                {% if portfolio.other_links.codeforces %}
+                <a href="{{ portfolio.other_links.codeforces }}" target="_blank" class="text-gray-600 hover:text-yellow-custom transition-colors">
+                    <i class="fas fa-laptop-code text-xl"></i>
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-4 md:gap-8 mb-8">
+                <div class="text-center">
+                    <div class="text-2xl md:text-3xl font-bold text-gray-800">{{ portfolio.experience|length }}+</div>
+                    <div class="text-sm text-gray-600">Years of Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl md:text-3xl font-bold text-gray-800">{{ portfolio.projects|length }}+</div>
+                    <div class="text-sm text-gray-600">Projects</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl md:text-3xl font-bold text-gray-800">{{ portfolio.skills|length }}+</div>
+                    <div class="text-sm text-gray-600">Skills</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+                <button class="bg-yellow-custom text-black px-8 py-3 rounded-lg font-medium hover:bg-yellow-400 transition-colors flex items-center gap-2 w-full sm:w-auto">
+                    <i class="fas fa-download"></i>
+                    Download CV
+                </button>
+                <div class="flex gap-4">
+                    {% if portfolio.email %}
+                    <button onclick="window.location.href='mailto:{{ portfolio.email }}'" class="bg-white text-gray-600 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                    {% endif %}
+                    {% if portfolio.linkedin %}
+                    <button onclick="window.open('{{ portfolio.linkedin }}', '_blank')" class="bg-white text-gray-600 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fab fa-linkedin"></i>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="mb-8">
+            <div class="bg-white rounded-lg p-1 flex">
+                <button id="portfolioTab" class="tab-button active flex-1 px-6 py-3 rounded-lg text-center font-medium transition-colors bg-gray-100 text-gray-800">
+                    Portfolio
+                </button>
+                <button id="aboutTab" class="tab-button flex-1 px-6 py-3 rounded-lg text-center font-medium transition-colors text-gray-600">
+                    About
+                </button>
+            </div>
+        </nav>
+
+        <!-- Portfolio Section -->
+        <section id="portfolioContent" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {% for project in portfolio.projects %}
+                <div class="{% if project.color %}{{ project.color }}{% else %}{% cycle 'bg-blue-500' 'bg-pink-400' 'bg-orange-400' 'bg-purple-400' 'bg-green-400' 'bg-indigo-500' %}{% endif %} rounded-2xl p-6 text-white relative overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+                     {% if project.link %}onclick="window.open('{{ project.link }}', '_blank')"{% endif %}>
+                    <div class="flex justify-center items-center h-32 mb-4">
+                        <div class="w-16 h-20 bg-white bg-opacity-20 rounded-lg backdrop-blur-sm flex items-center justify-center">
+                            <i class="fas fa-code text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">{{ project.title }}</h3>
+                    <p class="text-sm opacity-90">{{ project.description|linebreaksbr }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="aboutContent" class="tab-content hidden">
+            <div class="space-y-8">
+                <!-- About Text -->
+                {% if portfolio.about %}
+                <div class="bg-white rounded-lg p-6">
+                    <p class="text-gray-600 leading-relaxed mb-6">{{ portfolio.about|linebreaksbr }}</p>
+                </div>
+                {% endif %}
+
+                <!-- Work Experience -->
+                {% if portfolio.experience %}
+                <div class="bg-white rounded-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Work Experience</h2>
+                    <div class="space-y-6">
+                        {% for exp in portfolio.experience %}
+                        <div class="border-l-4 {% if 'Present' in exp.duration or 'present' in exp.duration %}border-yellow-custom{% else %}border-gray-300{% endif %} pl-6">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ exp.role }}</h3>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="bg-yellow-custom text-black px-3 py-1 rounded text-sm font-medium">{{ exp.duration }}</span>
+                                <span class="text-gray-600">{{ exp.company }}</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">{{ exp.description|linebreaksbr }}</p>
+                            {% if exp.certificate %}
+                            <a href="{{ exp.certificate }}" target="_blank" class="text-yellow-custom text-sm hover:underline mt-2 inline-block">View Certificate</a>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Education -->
+                {% if portfolio.education %}
+                <div class="bg-white rounded-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Education</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {% for edu in portfolio.education %}
+                        <div>
+                            <span class="bg-yellow-custom text-black px-3 py-1 rounded text-sm font-medium">{{ edu.year }}</span>
+                            <h3 class="text-lg font-semibold text-gray-800 mt-2 mb-1">{{ edu.degree }}</h3>
+                            <p class="text-gray-600 text-sm">{{ edu.institution }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Skills -->
+                {% if portfolio.skills %}
+                <div class="bg-white rounded-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Skills</h2>
+                    <div class="flex flex-wrap gap-2">
+                        {% for skill in portfolio.skills %}
+                        <span class="bg-yellow-custom text-black px-4 py-2 rounded-full text-sm font-medium">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Achievements -->
+                {% if portfolio.achievements %}
+                <div class="bg-white rounded-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Achievements</h2>
+                    <div class="space-y-3">
+                        {% for achievement in portfolio.achievements %}
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-yellow-custom rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-gray-700">{{ achievement.description|default:achievement }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+        <p class="text-sm">© {% now "Y" %} All rights reserved</p>
+    </footer>
+
+    <script>
+        function initializeTabs() {
+            const portfolioTab = document.getElementById('portfolioTab');
+            const aboutTab = document.getElementById('aboutTab');
+            const portfolioContent = document.getElementById('portfolioContent');
+            const aboutContent = document.getElementById('aboutContent');
+
+            function switchTab(activeTab, activeContent, inactiveTab, inactiveContent) {
+                activeTab.classList.add('active', 'bg-gray-100', 'text-gray-800');
+                activeTab.classList.remove('text-gray-600');
+                inactiveTab.classList.remove('active', 'bg-gray-100', 'text-gray-800');
+                inactiveTab.classList.add('text-gray-600');
+                
+                activeContent.classList.remove('hidden');
+                inactiveContent.classList.add('hidden');
+            }
+
+            portfolioTab.addEventListener('click', () => {
+                switchTab(portfolioTab, portfolioContent, aboutTab, aboutContent);
+            });
+
+            aboutTab.addEventListener('click', () => {
+                switchTab(aboutTab, aboutContent, portfolioTab, portfolioContent);
+            });
+        }
+        function renderPortfolio() {
+            document.title = `${portfolioData.name} - Portfolio`;
+            const source = document.getElementById('portfolio-template').innerHTML;
+            const template = Handlebars.compile(source);
+            const html = template(portfolioData);
+            document.getElementById('portfolio-container').innerHTML = html;
+            initializeTabs();
+        }
+
+        // Also expose the renderPortfolio function globally
+        window.renderPortfolio = renderPortfolio;
+        // Initialize tabs when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeTabs);
+    </script>
+
+    <style>
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .tab-button.active {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-cols-3 {
+                gap: 1rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.25rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.5rem;
+            }
+        }
+
+        .transition-transform {
+            transition: transform 0.2s ease-in-out;
+        }
+    </style>
+</body>
+</html>
